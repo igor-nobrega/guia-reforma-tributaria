@@ -1,0 +1,11 @@
+﻿{
+  "python.defaultInterpreterPath": "C:\\dev\\venvs\\reforma\\Scripts\\python.exe",
+  "python.terminal.activateEnvironment": false,
+  "terminal.integrated.env.windows": {
+    "UV_PROJECT_ENVIRONMENT": "C:\\dev\\venvs\\reforma",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "RT_DADOS": "C:\\projetos\\DadosBrutos"
+  },
+  "files.watcherExclude": { "**/site/dados/**": true },
+  "search.exclude": { "**/site/dados/**": true }
+}

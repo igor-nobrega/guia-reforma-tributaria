@@ -1,0 +1,14 @@
+# dados e ambientes nunca vão para o GitHub
+/dados/
+*.zip
+*.part
+*.parquet
+*.duckdb
+*.csv
+!site/dados/**/*.csv
+.venv/
+node_modules/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.env
