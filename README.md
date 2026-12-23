@@ -2,12 +2,19 @@
 
 Simulador para empresários e contadores compararem regimes tributários de 2026 a 2033.
 
-**Status:** Fase 1 com as regras-base de MEI, Simples (2026 a 2033), Presumido, Real e transição CBS/IBS. Ainda não há cálculo tributário.
+**Status:** Fase 2 em andamento. O motor calcula o DAS do Simples (com Fator R) e do MEI.
 
 **Escopo:** comércio, serviços, indústria e MEI.
 
 - [Planejamento](docs/PLANEJAMENTO.md)
 - [Ambiente no Windows 11](docs/SETUP_WINDOWS.md)
 - [Fontes de dados](docs/FONTES_DE_DADOS.md)
+
+## Testar
+```powershell
+node --test tests/regras.test.mjs tests/motor.test.js
+node scripts/calcular.js simples --mes 2026-11 --anexo fator_r --receita 50000 --rbt12 600000 --folha12 180000
+node scripts/calcular.js mei --mes 2027-03 --atividade servicos --receita-ano 90000
+```
 
 > Ferramenta de simulação e estudo. Não substitui a análise de um contador ou advogado.
