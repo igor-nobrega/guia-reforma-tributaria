@@ -1,6 +1,6 @@
 # Guia da Reforma Tributária: planejamento
 
-Base legal conferida por busca na web em 22/12/2026, em boa parte em fontes secundárias. Cada regra será conferida no texto oficial na Fase 1.
+Base legal conferida por busca na web em 22/12/2026, em boa parte em fontes secundárias. **Escopo da primeira versão: comércio, serviços, indústria e MEI.** Agro, imobiliário e setor financeiro ficam para depois. Cada regra será conferida no texto oficial na Fase 1.
 
 ## 1. Análise crítica: o que precisa mudar no escopo
 
@@ -15,11 +15,11 @@ Base legal conferida por busca na web em 22/12/2026, em boa parte em fontes secu
 | 7 | Simples Híbrido tem janelas. A de jan–jun/2027 fechou (opção até 30/10/2026, cancelamento até 20/12/2026). | O app mostra a próxima janela: 1 a 31/03/2027, para jul–dez/2027. |
 | 8 | Faltam dividendos e pró-labore (Lei 15.270/2025). Sem isso a otimização do sócio sai errada. | Incluir a visão empresa + sócio. |
 | 9 | Faltam itens que pesam no "quanto pago hoje": ICMS-ST, PIS/Cofins monofásico, ISS municipal, RAT/FAP, desoneração da folha, benefícios estaduais. | A tela 2 pergunta o essencial. O que não for tratado aparece como "fora do cálculo". |
-| 10 | MEI, imunes, isentas, setor financeiro, agro e imobiliário têm regras próprias. | Fora da primeira versão, com aviso na tela. |
+| 10 | Imunes, isentas, setor financeiro, agro e imobiliário têm regras próprias. | Fora da primeira versão, com aviso na tela. MEI está **dentro**. |
 | 11 | O CNPJ alfanumérico começou em 2026. | Validador aceita letras desde o início. |
 | 12 | Dados pessoais: razão social de empresário individual pode conter CPF; a base de sócios é pessoal. | Não baixar Sócios. Publicar só agregados com pelo menos 10 empresas por grupo. |
 
-**Sobre prazo:** a CBS começa em 01/01/2027. Por isso o motor de cálculo vem antes dos dados e do visual.
+**Sobre prazo:** a CBS começa em 01/03/2027 (liminar do STF). Por isso o motor de cálculo vem antes dos dados e do visual.
 
 **Sobre "sem erros":** nenhum simulador tributário nasce infalível. O controle é: regra com fonte, teste com cálculo manual e revisão por um contador antes de divulgar valores.
 
@@ -28,6 +28,8 @@ Base legal conferida por busca na web em 22/12/2026, em boa parte em fontes secu
 | Tema | Situação |
 |---|---|
 | EC 132/2023, LC 214/2025 | Criam CBS, IBS e Imposto Seletivo |
+| STF, ADIs 8053 e 8071 (21/12/2026) | Cobrança de CBS, novas alíquotas de IBS e Seletivo só a partir de 01/03/2027. Liminar em vigor, pendente do plenário |
+| LC 238/2026 | MEI: limite de R$ 110 mil em 2027 e R$ 140 mil em 2028, até 2 empregados |
 | CBS 2027 | Resolução do Senado 61/2026: referência de 10,5%. Cobrança padrão de 10,4% + IBS de 0,1% |
 | LC 224/2025 e LC 239/2026 | Lucro Presumido: acréscimo na presunção passa de 10% para 20%, só sobre a receita acima de R$ 5 milhões/ano. IRPJ desde 01/01/2027, CSLL desde 01/03/2027 |
 | Resoluções CGSN 186, 190, 194/2026 | Opção pelo regime regular de IBS/CBS, por semestre |
@@ -40,7 +42,8 @@ Base legal conferida por busca na web em 22/12/2026, em boa parte em fontes secu
 | Ano | Regra |
 |---|---|
 | 2026 | Ano-teste de CBS e IBS. É a base "hoje" |
-| 2027–2028 | CBS plena, IBS 0,1%, fim de PIS/Cofins |
+| jan–fev/2027 | Regime vigente em 31/12/2026 |
+| mar/2027–2028 | CBS plena, IBS 0,1%, fim de PIS/Cofins |
 | 2029 a 2032 | ICMS e ISS a 90%, 80%, 70% e 60%; IBS sobe |
 | 2033 | Fim de ICMS e ISS |
 
@@ -53,6 +56,7 @@ Cenários:
 2. Simples híbrido (DAS sem IBS/CBS + débito menos crédito por fora).
 3. Lucro Presumido (LC 224/239, adicional de IRPJ, CPP sobre folha).
 4. Lucro Real (IRPJ/CSLL sobre lucro, créditos).
+5. MEI (DAS fixo), quando elegível. Inclui o comparativo MEI x microempresa e o efeito de o cliente B2B receber pouco crédito.
 
 ### Ponto de equilíbrio sem perder competitividade
 - Custo do cliente B2B = preço − crédito que ele aproveita.

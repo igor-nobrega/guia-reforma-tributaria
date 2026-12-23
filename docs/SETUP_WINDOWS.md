@@ -31,6 +31,7 @@ cd C:\projetos\2027_ReformaTributaria
 
 ## 4. VS Code
 ```powershell
+uv venv C:\dev\venvs\reforma --python 3.12
 code --install-extension ms-python.python
 code --install-extension charliermarsh.ruff
 mkdir .vscode -Force
@@ -49,7 +50,7 @@ mkdir .vscode -Force
 '@ | Set-Content .vscode\settings.json -Encoding utf8
 code .
 ```
-O interpretador em `C:\dev\venvs\reforma` só passa a existir na Fase 3. Um aviso do VS Code até lá é esperado. Na Fase 0 não há dependências.
+Se aparecer "Python Environments: Failed to initialize environment managers", acrescente `"python.useEnvironmentsExtension": false,` ao `settings.json` e recarregue a janela.
 
 ## 5. Git e GitHub
 ```powershell
