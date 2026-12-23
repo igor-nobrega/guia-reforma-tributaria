@@ -1,0 +1,4 @@
+{"conferido_em":"2026-12-22","unidade":"centésimos de %","regras":[
+{"id":"encargos_patronais","status":"secundaria","vigencia":{"inicio":"2026-01-01","fim":null},"cpp_folha":2000,"cpp_prolabore":2000,"fontes":["https://flashapp.com.br/blog/inss-patronal"]},
+{"id":"rat_terceiros_padrao","status":"premissa","vigencia":{"inicio":"2026-01-01","fim":null},"rat":200,"terceiros":580,"nota":"Variam com CNAE, FAP e FPAS. O usuário deve informar os seus.","fontes":["https://blog.vhsys.com.br/inss-patronal/"]}
+]}

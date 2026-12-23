@@ -9,10 +9,15 @@ const indisponivel = (motivo) => ({ elegivel: null, das: null, motivo });
  * `regras`: { simples2026, simples2027 } (os JSON de site/regras).
  */
 export function calcularSimples(entrada, regras) {
-  const { competencia, anexo: pedido, receitaMes, rbt12, folha12 } = entrada;
+  const { competencia, anexo: pedido, receitaMes, rbt12: acumulada, folha12, mesesAnteriores } = entrada;
   validarCompetencia(competencia);
   validarCentavos(receitaMes, "receitaMes");
-  validarCentavos(rbt12, "rbt12");
+  validarCentavos(acumulada, "rbt12");
+  if (mesesAnteriores !== undefined && !(Number.isInteger(mesesAnteriores) && mesesAnteriores >= 0 && mesesAnteriores <= 11))
+    throw new RangeError("mesesAnteriores deve ir de 0 a 11");
+  // início de atividade: a receita é anualizada (1º mês x 12; depois, média dos anteriores x 12)
+  const rbt12 = mesesAnteriores === 0 || (mesesAnteriores === undefined && acumulada === 0) ? receitaMes * 12
+    : mesesAnteriores === undefined ? acumulada : Math.round((acumulada * 12) / mesesAnteriores);
 
   const base = regra(regras.simples2026, "simples_anexos_2026");
   const nova = regra(regras.simples2027, "simples_partilha_2027_2033");
@@ -24,9 +29,9 @@ export function calcularSimples(entrada, regras) {
   let fatorR = null;
   if (pedido === "fator_r") {
     validarCentavos(folha12, "folha12");
-    if (rbt12 === 0) return indisponivel("Fator R no início de atividade ainda não é tratado.");
-    fatorR = folha12 / rbt12;
-    anexo = BigInt(folha12) * 100n >= BigInt(rbt12) * BigInt(base.fator_r_minimo_pct) ? "III" : "V";
+    if (acumulada === 0 || mesesAnteriores === 0) return indisponivel("Fator R no início de atividade ainda não é tratado.");
+    fatorR = folha12 / acumulada;
+    anexo = BigInt(folha12) * 100n >= BigInt(acumulada) * BigInt(base.fator_r_minimo_pct) ? "III" : "V";
   }
   if (!base.anexos[anexo]) throw new RangeError(`anexo inválido: ${pedido}`);
   if (rbt12 > base.teto)
@@ -77,6 +82,7 @@ export function calcularSimples(entrada, regras) {
     anexo,
     faixa: indice + 1,
     fatorR,
+    rbt12Usado: rbt12,
     aliquotaEfetiva,
     das,
     tributos,
