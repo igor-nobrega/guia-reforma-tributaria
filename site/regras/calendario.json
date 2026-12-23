@@ -1,0 +1,20 @@
+{
+  "conferido_em": "2026-12-22",
+  "regras": [
+    {
+      "id": "adiamento_cbs_ibs_is",
+      "status": "secundaria",
+      "vigencia": {
+        "inicio": "2027-01-01",
+        "fim": "2027-02-28"
+      },
+      "inicio_cobranca": "2027-03-01",
+      "regime_no_periodo": "vigente_em_2026-12-31",
+      "nota": "Liminar monocrática de 21/12/2026 (ADIs 8053 e 8071), em vigor. Referendo levado ao plenário físico, sem data.",
+      "fontes": [
+        "https://portal.stf.jus.br/processos/downloadPeca.asp?id=15393317066&ext=.pdf",
+        "https://www.barbieriadvogados.com/adiamento-reforma-tributaria-stf-marco-2027/"
+      ]
+    }
+  ]
+}

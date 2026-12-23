@@ -1,0 +1,121 @@
+{
+  "conferido_em": "2026-12-22",
+  "unidade": "centavos",
+  "regras": [
+    {
+      "id": "mei_limite_2026",
+      "status": "secundaria",
+      "vigencia": {
+        "inicio": "2026-01-01",
+        "fim": "2026-12-31"
+      },
+      "limite_anual": 8100000,
+      "limite_mensal_inicio_atividade": 675000,
+      "max_empregados": 1,
+      "fontes": [
+        "https://utilitaonline.com.br/novidades/mei-o-que-muda-com-a-lei-complementar-no-238-2026/"
+      ]
+    },
+    {
+      "id": "mei_limite_2027",
+      "status": "oficial",
+      "vigencia": {
+        "inicio": "2027-01-01",
+        "fim": "2027-12-31"
+      },
+      "limite_anual": 11000000,
+      "limite_mensal_inicio_atividade": 916667,
+      "max_empregados": 2,
+      "nota": "LC 238, art. 3º: ampliação condicionada à lei orçamentária.",
+      "fontes": [
+        "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp238.htm"
+      ]
+    },
+    {
+      "id": "mei_limite_2028",
+      "status": "oficial",
+      "vigencia": {
+        "inicio": "2028-01-01",
+        "fim": null
+      },
+      "limite_anual": 14000000,
+      "limite_mensal_inicio_atividade": 1166667,
+      "max_empregados": 2,
+      "nota": "LC 238, art. 3º: ampliação condicionada à lei orçamentária.",
+      "fontes": [
+        "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp238.htm"
+      ]
+    },
+    {
+      "id": "mei_das_2026",
+      "status": "secundaria",
+      "vigencia": {
+        "inicio": "2026-01-01",
+        "fim": "2026-12-31"
+      },
+      "salario_minimo": 162100,
+      "inss_pct": 5,
+      "icms": 100,
+      "iss": 500,
+      "cbs_ibs": 0,
+      "fontes": [
+        "https://blog.esimplesauditoria.com.br/das-mei-2027/"
+      ]
+    },
+    {
+      "id": "mei_das_2027_jan_fev",
+      "status": "premissa",
+      "vigencia": {
+        "inicio": "2027-01-01",
+        "fim": "2027-02-28"
+      },
+      "salario_minimo": 174300,
+      "inss_pct": 5,
+      "icms": 100,
+      "iss": 500,
+      "cbs_ibs": 0,
+      "nota": "Salário mínimo aguarda decreto. CBS/IBS zerados por inferência do adiamento; falta ato do CGSN.",
+      "fontes": [
+        "https://blog.esimplesauditoria.com.br/das-mei-2027/",
+        "https://exame.com/brasil/salario-minimo-de-2027-quando-sai-o-valor-oficial-e-quais-beneficios-serao-reajustados/"
+      ]
+    },
+    {
+      "id": "mei_das_2027_2028",
+      "status": "premissa",
+      "vigencia": {
+        "inicio": "2027-03-01",
+        "fim": "2028-12-31"
+      },
+      "salario_minimo": 174300,
+      "inss_pct": 5,
+      "icms": 100,
+      "iss": 500,
+      "cbs_ibs": 100,
+      "nota": "R$ 0,994 de CBS e R$ 0,006 de IBS. O salário mínimo de 2028 ainda não existe.",
+      "fontes": [
+        "https://blog.esimplesauditoria.com.br/das-mei-2027/"
+      ]
+    },
+    {
+      "id": "mei_excesso",
+      "status": "secundaria",
+      "vigencia": {
+        "inicio": "2026-01-01",
+        "fim": null
+      },
+      "tolerancia_pct": 20,
+      "ate_tolerancia": "desenquadra_em_janeiro_seguinte",
+      "acima_tolerancia": "desenquadra_retroativo",
+      "fontes": [
+        "https://www.connectweek.com.br/artigo/regras-para-o-mei-em-2027"
+      ]
+    }
+  ],
+  "pendencias": [
+    "Parcelas do DAS de 2029 a 2033",
+    "Lista de ocupações permitidas (Resolução CGSN 140/2018, Anexo XI)",
+    "MEI caminhoneiro",
+    "Quem faturou entre R$ 81 mil e R$ 97,2 mil em 2026"
+  ]
+}

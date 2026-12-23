@@ -1,0 +1,184 @@
+{
+  "conferido_em": "2026-12-22",
+  "unidade": "centavos",
+  "regras": [
+    {
+      "id": "simples_anexos_2026",
+      "status": "secundaria",
+      "vigencia": {
+        "inicio": "2026-01-01",
+        "fim": "2027-02-28"
+      },
+      "nota": "Aplicação em jan-fev/2027 decorre do adiamento; falta ato do CGSN.",
+      "fontes": [
+        "https://beevix.com.br/simples-nacional",
+        "https://www.e-auditoria.com.br/blog/tabela-simples-nacional/"
+      ],
+      "fator_r_minimo_pct": 28,
+      "sublimite_icms_iss": 360000000,
+      "teto": 480000000,
+      "anexos": {
+        "I": [
+          {
+            "ate": 18000000,
+            "aliquota_cpct": 400,
+            "deducao": 0
+          },
+          {
+            "ate": 36000000,
+            "aliquota_cpct": 730,
+            "deducao": 594000
+          },
+          {
+            "ate": 72000000,
+            "aliquota_cpct": 950,
+            "deducao": 1386000
+          },
+          {
+            "ate": 180000000,
+            "aliquota_cpct": 1070,
+            "deducao": 2250000
+          },
+          {
+            "ate": 360000000,
+            "aliquota_cpct": 1430,
+            "deducao": 8730000
+          },
+          {
+            "ate": 480000000,
+            "aliquota_cpct": 1900,
+            "deducao": 37800000
+          }
+        ],
+        "II": [
+          {
+            "ate": 18000000,
+            "aliquota_cpct": 450,
+            "deducao": 0
+          },
+          {
+            "ate": 36000000,
+            "aliquota_cpct": 780,
+            "deducao": 594000
+          },
+          {
+            "ate": 72000000,
+            "aliquota_cpct": 1000,
+            "deducao": 1386000
+          },
+          {
+            "ate": 180000000,
+            "aliquota_cpct": 1120,
+            "deducao": 2250000
+          },
+          {
+            "ate": 360000000,
+            "aliquota_cpct": 1470,
+            "deducao": 8550000
+          },
+          {
+            "ate": 480000000,
+            "aliquota_cpct": 3000,
+            "deducao": 72000000
+          }
+        ],
+        "III": [
+          {
+            "ate": 18000000,
+            "aliquota_cpct": 600,
+            "deducao": 0
+          },
+          {
+            "ate": 36000000,
+            "aliquota_cpct": 1120,
+            "deducao": 936000
+          },
+          {
+            "ate": 72000000,
+            "aliquota_cpct": 1350,
+            "deducao": 1764000
+          },
+          {
+            "ate": 180000000,
+            "aliquota_cpct": 1600,
+            "deducao": 3564000
+          },
+          {
+            "ate": 360000000,
+            "aliquota_cpct": 2100,
+            "deducao": 12564000
+          },
+          {
+            "ate": 480000000,
+            "aliquota_cpct": 3300,
+            "deducao": 64800000
+          }
+        ],
+        "IV": [
+          {
+            "ate": 18000000,
+            "aliquota_cpct": 450,
+            "deducao": 0
+          },
+          {
+            "ate": 36000000,
+            "aliquota_cpct": 900,
+            "deducao": 810000
+          },
+          {
+            "ate": 72000000,
+            "aliquota_cpct": 1020,
+            "deducao": 1242000
+          },
+          {
+            "ate": 180000000,
+            "aliquota_cpct": 1400,
+            "deducao": 3978000
+          },
+          {
+            "ate": 360000000,
+            "aliquota_cpct": 2200,
+            "deducao": 18378000
+          },
+          {
+            "ate": 480000000,
+            "aliquota_cpct": 3300,
+            "deducao": 82800000
+          }
+        ],
+        "V": [
+          {
+            "ate": 18000000,
+            "aliquota_cpct": 1550,
+            "deducao": 0
+          },
+          {
+            "ate": 36000000,
+            "aliquota_cpct": 1800,
+            "deducao": 450000
+          },
+          {
+            "ate": 72000000,
+            "aliquota_cpct": 1950,
+            "deducao": 990000
+          },
+          {
+            "ate": 180000000,
+            "aliquota_cpct": 2050,
+            "deducao": 1710000
+          },
+          {
+            "ate": 360000000,
+            "aliquota_cpct": 2300,
+            "deducao": 6210000
+          },
+          {
+            "ate": 480000000,
+            "aliquota_cpct": 3050,
+            "deducao": 54000000
+          }
+        ]
+      }
+    }
+  ]
+}
