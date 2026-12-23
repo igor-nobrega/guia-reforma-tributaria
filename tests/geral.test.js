@@ -6,7 +6,7 @@ import { calcularRegimeGeral } from "../site/js/motor/regime_geral.js";
 import { calcularSimples } from "../site/js/motor/simples.js";
 
 const ler = (n) => JSON.parse(readFileSync(new URL(`../site/regras/${n}.json`, import.meta.url), "utf8"));
-const R = { consumo: ler("consumo"), irpj: ler("irpj_csll"), folha: ler("folha") };
+const R = { consumo: ler("consumo"), irpj: ler("irpj_csll"), folha: ler("folha"), reducoes: ler("reducoes") };
 const S = { simples2026: ler("simples_2026"), simples2027: ler("simples_2027") };
 const $ = (v) => Math.round(v * 100);
 const calc = (e) => calcularRegimeGeral({ regime: "presumido", atividade: "comercio_industria", receita: $(1200000), ...e }, R);

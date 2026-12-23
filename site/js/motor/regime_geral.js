@@ -1,5 +1,5 @@
 // Lucro Presumido e Lucro Real, ano cheio, com receita distribuída igualmente nos 12 meses.
-import { piorStatus, vigente, validarCentavos, repartir } from "./comum.js";
+import { piorStatus, vigente, validarCentavos, repartir, aliquotasCbsIbs, fatorReducao } from "./comum.js";
 
 const pct = (valor, cpct) => Math.round((valor * cpct) / 10000);
 const DOZE = Object.fromEntries(Array.from({ length: 12 }, (_, i) => [String(i).padStart(2, "0"), 1]));
@@ -11,11 +11,11 @@ const mensal = (anual) => {
 /**
  * Valores anuais em centavos; alíquotas em centésimos de %.
  * `receita`: preço sem CBS/IBS, com ICMS/ISS embutido. `lucro`: só no Lucro Real.
- * `regras`: { consumo, irpj, folha } (os JSON de site/regras).
+ * `regras`: { consumo, irpj, folha, reducoes } (os JSON de site/regras).
  */
 export function calcularRegimeGeral(entrada, regras) {
   const { ano, regime, atividade, receita, lucro, folha = 0, proLabore = 0, creditaveis = 0,
-    icms = 0, iss = 0, cenario = "central" } = entrada;
+    icms = 0, iss = 0, cenario = "central", reducao = "nenhuma", parteReduzida } = entrada;
   if (!Number.isInteger(ano) || ano < 2026 || ano > 2033) throw new RangeError("ano deve ir de 2026 a 2033");
   if (!["presumido", "real"].includes(regime)) throw new RangeError(`regime inválido: ${regime}`);
   Object.entries({ receita, folha, proLabore, creditaveis, icms, iss }).forEach(([n, v]) => validarCentavos(v, n));
@@ -39,6 +39,8 @@ export function calcularRegimeGeral(entrada, regras) {
   const transicao = ano >= 2029 ? usar(regras.consumo, `transicao_${ano}`) : null;
   const restante = transicao ? transicao.icms_iss_restante_pct : 100;
   let saldoCredor = 0;
+  const reduz = fatorReducao(regras.reducoes, reducao, parteReduzida);
+  if (ano >= 2027 && reducao !== "nenhuma") usadas.add(reduz.regra);
 
   receitas.forEach((receitaMes, i) => {
     const competencia = `${ano}-${String(i + 1).padStart(2, "0")}`;
@@ -57,18 +59,11 @@ export function calcularRegimeGeral(entrada, regras) {
     }
     if (ano === 2026) return;
 
-    let cbs;
-    let ibs;
-    if (transicao) {
-      const ref = usar(regras.consumo, "aliquotas_referencia_plenas").cenarios[cenario];
-      if (!ref) throw new RangeError(`cenário inválido: ${cenario}`);
-      cbs = ref.cbs;
-      ibs = Math.round((ref.ibs * transicao.ibs_pct_da_referencia) / 100);
-    } else {
-      ({ cbs, ibs } = usar(regras.consumo, `cbs_ibs_${ano}`));
-    }
-    // até 2032, ICMS e ISS ficam fora da base de CBS/IBS
-    const liquido = pct(receitaMes - icmsMes - issMes - creditos[i], cbs + ibs) - saldoCredor;
+    const { cbs, ibs, regras: usadasNoMes } = aliquotasCbsIbs(regras.consumo, competencia, cenario);
+    usadasNoMes.forEach((r) => usadas.add(r));
+    // até 2032, ICMS e ISS ficam fora da base; a redução vale para o débito, não para o crédito
+    const debito = Math.round(((receitaMes - icmsMes - issMes) * (cbs + ibs) * reduz.fator) / 10000);
+    const liquido = debito - pct(creditos[i], cbs + ibs) - saldoCredor;
     saldoCredor = Math.max(0, -liquido);
     const devido = Math.max(0, liquido);
     const parteIbs = Math.round((devido * ibs) / (cbs + ibs));
@@ -110,7 +105,7 @@ export function calcularRegimeGeral(entrada, regras) {
 
   const avisos = ["IPI, ICMS-ST, monofásico, Imposto Seletivo e desoneração da folha não entram neste cálculo."];
   if (ano >= 2027) avisos.push("CBS e IBS são somados ao preço (o cliente B2B recupera). Não compare o total direto com o de 2026 ou com o Simples.");
-  if (ano >= 2027) avisos.push("Reduções de 30% e 60% de CBS/IBS (ex.: saúde, educação, profissões regulamentadas) ainda não são aplicadas.");
+  if (ano >= 2027 && reducao !== "nenhuma") avisos.push("Confirme o enquadramento da redução na lista oficial.");
   if (ano >= 2027) avisos.push("Supõe fornecedores no regime regular; compras de empresas do Simples geram menos crédito.");
   if (regime === "real") avisos.push("O lucro é o informado: não é recalculado quando os tributos sobre consumo mudam.");
 

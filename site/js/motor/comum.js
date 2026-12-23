@@ -37,3 +37,28 @@ export function repartir(total, pesos) {
   for (let i = 0; i < total - distribuido; i++) partes[restos[i][0]] += 1;
   return partes;
 }
+
+// Alíquotas cheias de CBS e IBS do mês; null enquanto valem PIS/Cofins.
+export function aliquotasCbsIbs(consumo, competencia, cenario = "central") {
+  if (competencia < "2027-03") return null;
+  const ano = Number(competencia.slice(0, 4));
+  const achar = (id) => consumo.regras.find((r) => r.id === id);
+  if (ano < 2029) {
+    const r = achar(`cbs_ibs_${ano}`);
+    return { cbs: r.cbs, ibs: r.ibs, regras: [r] };
+  }
+  const plenas = achar("aliquotas_referencia_plenas");
+  const transicao = achar(`transicao_${Math.min(ano, 2033)}`);
+  const ref = plenas.cenarios[cenario];
+  if (!ref) throw new RangeError(`cenário inválido: ${cenario}`);
+  return { cbs: ref.cbs, ibs: Math.round((ref.ibs * transicao.ibs_pct_da_referencia) / 100), regras: [plenas, transicao] };
+}
+
+// Fração da alíquota que sobra após a redução, considerando só a parte da receita beneficiada.
+export function fatorReducao(reducoes, categoria = "nenhuma", parteReduzida = 10000) {
+  const r = reducoes.regras[0];
+  if (!(categoria in r.categorias)) throw new RangeError(`redução inválida: ${categoria}`);
+  if (!Number.isInteger(parteReduzida) || parteReduzida < 0 || parteReduzida > 10000)
+    throw new RangeError("parte reduzida deve ir de 0 a 100%");
+  return { fator: 1 - (r.categorias[categoria] * parteReduzida) / 1e8, regra: r };
+}
