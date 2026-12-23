@@ -11,6 +11,7 @@ const mensal = (anual) => {
 /**
  * Valores anuais em centavos; alíquotas em centésimos de %.
  * `receita`: preço sem CBS/IBS, com ICMS/ISS embutido. `lucro`: só no Lucro Real.
+ * `creditaveis`: pago a fornecedores, com os impostos embutidos.
  * `regras`: { consumo, irpj, folha, reducoes } (os JSON de site/regras).
  */
 export function calcularRegimeGeral(entrada, regras) {
@@ -39,6 +40,7 @@ export function calcularRegimeGeral(entrada, regras) {
   const transicao = ano >= 2029 ? usar(regras.consumo, `transicao_${ano}`) : null;
   const restante = transicao ? transicao.icms_iss_restante_pct : 100;
   let saldoCredor = 0;
+  let debitoCbsIbs = 0;
   const reduz = fatorReducao(regras.reducoes, reducao, parteReduzida);
   if (ano >= 2027 && reducao !== "nenhuma") usadas.add(reduz.regra);
 
@@ -63,7 +65,9 @@ export function calcularRegimeGeral(entrada, regras) {
     usadasNoMes.forEach((r) => usadas.add(r));
     // até 2032, ICMS e ISS ficam fora da base; a redução vale para o débito, não para o crédito
     const debito = Math.round(((receitaMes - icmsMes - issMes) * (cbs + ibs) * reduz.fator) / 10000);
-    const liquido = debito - pct(creditos[i], cbs + ibs) - saldoCredor;
+    debitoCbsIbs += debito;
+    const credito = Math.round((creditos[i] * (cbs + ibs)) / (10000 + cbs + ibs));
+    const liquido = debito - credito - saldoCredor;
     saldoCredor = Math.max(0, -liquido);
     const devido = Math.max(0, liquido);
     const parteIbs = Math.round((devido * ibs) / (cbs + ibs));
@@ -113,6 +117,6 @@ export function calcularRegimeGeral(entrada, regras) {
   return {
     elegivel: true, ano, regime, tributos: t, total,
     carga: receita ? total / receita : 0,
-    saldoCredor, porFora: t.CBS + t.IBS, confianca: piorStatus(...usadas), avisos,
+    saldoCredor, porFora: t.CBS + t.IBS, debitoCbsIbs, confianca: piorStatus(...usadas), avisos,
   };
 }
