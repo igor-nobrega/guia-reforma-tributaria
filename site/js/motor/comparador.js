@@ -88,9 +88,9 @@ function geralNoAno(preco, ano, regime, e, regras) {
   return { disponivel: true, impostos: r.total, creditoCliente: r.debitoCbsIbs, confianca: r.confianca };
 }
 
-const custos = (e) => e.folha + Math.round(e.folha * FGTS) + e.proLabore + e.creditaveis + e.outrosCustos;
+export const custos = (e) => e.folha + Math.round(e.folha * FGTS) + e.proLabore + e.creditaveis + e.outrosCustos;
 
-const calcular = (preco, ano, regime, e, regras) =>
+export const calcularNoPreco = (preco, ano, regime, e, regras) =>
   regime === "simples" || regime === "hibrido"
     ? (e.anexo ? simplesNoAno(preco, ano, regime === "hibrido", e, regras) : fora("Anexo do Simples não informado."))
     : geralNoAno(preco, ano, regime, e, regras);
@@ -111,7 +111,7 @@ export function compararRegimes(entrada, regras) {
   const percentual = CENARIOS_REPASSE[e.repasse];
   if (percentual === undefined) throw new RangeError(`repasse inválido: ${e.repasse}`);
 
-  const base = calcular(e.receita, 2026, e.regimeAtual, e, regras);
+  const base = calcularNoPreco(e.receita, 2026, e.regimeAtual, e, regras);
   if (!base.disponivel) return { base, regimes: null, motivo: base.motivo };
   base.preco = e.receita;
   base.resultado = e.receita - base.impostos - custos(e);
@@ -122,7 +122,7 @@ export function compararRegimes(entrada, regras) {
     let preco = e.receita;
     let r;
     for (let volta = 0; volta < 60; volta++) {
-      r = calcular(preco, e.ano, regime, e, regras);
+      r = calcularNoPreco(preco, e.ano, regime, e, regras);
       if (!r.disponivel) break;
       const novo = e.receita + Math.round((Math.max(0, r.impostos - base.impostos) * percentual) / 100);
       if (Math.abs(novo - preco) <= 2) break;

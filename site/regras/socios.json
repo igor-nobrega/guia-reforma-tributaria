@@ -1,0 +1,10 @@
+{"conferido_em":"2026-12-22","unidade":"centavos; alíquotas em centésimos de %","regras":[
+{"id":"irpf_mensal","status":"secundaria","vigencia":{"inicio":"2026-01-01","fim":null},
+"faixas":[{"ate":242880,"aliquota":0,"deducao":0},{"ate":282665,"aliquota":750,"deducao":18216},{"ate":375105,"aliquota":1500,"deducao":39416},{"ate":466468,"aliquota":2250,"deducao":67549},{"ate":null,"aliquota":2750,"deducao":90873}],
+"desconto_simplificado":60720,"reducao":{"total_ate":500000,"zera_em":735000,"valor_maximo":31289,"constante":97862,"coeficiente_milionesimos":133145},
+"nota":"Supõe a mesma tabela em 2027 e depois.","fontes":["https://www.gov.br/servidor/pt-br/canais_atendimento/central-sipec/comunicas-1/dezembro/comunicado-566295-adequacao-sistemica-lei-15-270-de-26-de-novembro-de-2025.pdf"]},
+{"id":"inss_socio","status":"secundaria","vigencia":{"inicio":"2026-01-01","fim":null},"aliquota":1100,"teto":847555,"nota":"Teto de 2026; o de 2027 ainda não foi usado.","fontes":["https://www.ffm.br/ffm/conteudo/Circulares/circulares/2026/DIR_INST%2002_26%20-%20SPe_PAGAMENTO_DE_AUTONOMOS.pdf"]},
+{"id":"salario_minimo_2026","status":"secundaria","vigencia":{"inicio":"2026-01-01","fim":"2026-12-31"},"valor":162100,"fontes":["https://www.contabilizei.com.br/contabilidade-online/desconto-inss/"]},
+{"id":"salario_minimo_2027","status":"premissa","vigencia":{"inicio":"2027-01-01","fim":null},"valor":174300,"fontes":["https://exame.com/brasil/salario-minimo-de-2027-quando-sai-o-valor-oficial-e-quais-beneficios-serao-reajustados/"]},
+{"id":"dividendos","status":"secundaria","vigencia":{"inicio":"2026-01-01","fim":null},"retencao":1000,"retencao_acima_mensal":5000000,"minimo_a_partir_anual":60000000,"minimo_pleno_anual":120000000,"minimo_aliquota":1000,
+"fontes":["https://www.barbieriadvogados.com/tributacao-de-dividendos/"]}]}
