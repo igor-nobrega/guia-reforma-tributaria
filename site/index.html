@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guia da Reforma Tributária</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Public+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+<main>
+  <h1>Quanto a reforma tributária muda para a sua empresa?</h1>
+  <p>Comece pelo CNPJ. Buscamos o cadastro público e mostramos o que vale investigar.</p>
+  <ol class="regua" aria-label="Transição: parte de ICMS e ISS substituída pelo IBS"></ol>
+  <form class="vidro" id="busca">
+    <label for="cnpj">CNPJ da empresa</label>
+    <div class="linha">
+      <input id="cnpj" autocomplete="off" placeholder="00.000.000/0000-00" maxlength="18" required>
+      <button>Consultar</button>
+    </div>
+    <small>O CNPJ é enviado a um serviço público de terceiros (BrasilAPI ou Minha Receita).</small>
+  </form>
+  <p id="estado" role="status"></p>
+  <div id="resultado"></div>
+  <footer>Simulação para estudo. Não substitui a análise de um contador.</footer>
+</main>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+:root { color-scheme: light dark; --fundo:#e6f0ee; --tinta:#10262b; --petroleo:#0e5a63; --sol:#f2b134; --vidro:rgb(255 255 255 / .55); --borda:rgb(255 255 255 / .8); }
+@media (prefers-color-scheme: dark) { :root { --fundo:#081d22; --tinta:#e8f3f1; --petroleo:#5cc6c4; --vidro:rgb(255 255 255 / .07); --borda:rgb(255 255 255 / .16); } }
+* { box-sizing: border-box; }
+body { margin:0; min-height:100vh; font:1rem/1.55 "Public Sans",system-ui,sans-serif; color:var(--tinta);
+  background: radial-gradient(40rem 30rem at 85% 5%, rgb(242 177 52 / .45), transparent 70%),
+              radial-gradient(45rem 35rem at 5% 60%, rgb(31 138 138 / .45), transparent 70%), var(--fundo) fixed; }
+main { max-width:56rem; margin:auto; padding:3rem 1rem; }
+h1,h2 { font-family:"Bricolage Grotesque",system-ui,sans-serif; line-height:1.1; text-wrap:balance; }
+h1 { font-size:clamp(2rem,6vw,3.4rem); margin:0 0 .5rem; }
+.vidro { background:var(--vidro); border:1px solid var(--borda); border-radius:1.25rem; padding:1.25rem; margin-block:1rem;
+  backdrop-filter:blur(18px) saturate(140%); -webkit-backdrop-filter:blur(18px) saturate(140%); box-shadow:0 1.5rem 3rem -2rem rgb(8 40 46 / .5); }
+.regua { display:grid; grid-template-columns:repeat(8,1fr); gap:.25rem; padding:0; list-style:none; text-align:center; font-size:.8rem; }
+.regua li::before { content:""; display:block; height:3.5rem; border-radius:.4rem; margin-bottom:.25rem;
+  background:linear-gradient(to top, var(--sol) var(--ibs), var(--petroleo) var(--ibs)); }
+label { font-weight:600; }
+.linha { display:flex; gap:.5rem; flex-wrap:wrap; margin-block:.5rem; }
+input,button { font:inherit; border-radius:.75rem; padding:.75rem 1rem; border:1px solid var(--petroleo); }
+input { flex:1 1 14rem; min-width:0; background:transparent; color:inherit; }
+button { background:var(--sol); border-color:var(--sol); color:#10262b; font-weight:600; cursor:pointer; }
+button:disabled { opacity:.6; cursor:wait; }
+:focus-visible { outline:3px solid var(--petroleo); outline-offset:2px; }
+dl { display:grid; grid-template-columns:repeat(auto-fit,minmax(11rem,1fr)); gap:1rem; margin:0; }
+dt { font-size:.85rem; opacity:.75; } dd { margin:0; font-weight:600; }
+.tabela { overflow-x:auto; } table { width:100%; border-collapse:collapse; } th,td { text-align:left; padding:.5rem; border-bottom:1px solid var(--borda); }
+footer,small { font-size:.85rem; opacity:.8; }
