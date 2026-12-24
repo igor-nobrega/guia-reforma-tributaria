@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Classificação de produto | Guia da Reforma Tributária</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Public+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+<main>
+  <p><a href="index.html">Voltar ao início</a></p>
+  <h1>E se o produto fosse outro?</h1>
+  <p>Compare os tributos de duas classificações. Mudar o nome não basta: a composição e o processo precisam mudar de fato.</p>
+  <section class="vidro">
+    <form id="produto" class="campos">
+      <label>Caso de exemplo<select name="caso"></select></label>
+      <label>Produto hoje<select name="de"></select></label>
+      <label>Alternativa<select name="para"></select></label>
+      <label>Venda anual, sem impostos (R$)<input name="receita" data-mascara="dinheiro" inputmode="decimal" value="1.000.000" required></label>
+      <label>IPI de 2026 do atual (TIPI, %)<input name="ipiDe" data-mascara="percentual" inputmode="decimal" placeholder="0"></label>
+      <label>IPI de 2026 da alternativa (%)<input name="ipiPara" data-mascara="percentual" inputmode="decimal" placeholder="0"></label>
+      <label>Custo único da mudança (R$)<input name="custo" data-mascara="dinheiro" inputmode="decimal" placeholder="0"></label>
+      <button>Comparar</button>
+    </form>
+  </section>
+  <div id="saida" aria-live="polite"></div>
+  <footer>Vale para empresas do regime regular (ou híbrido). No Simples padrão, o DAS não muda por NCM. ICMS, PIS/Cofins, créditos e perda de vendas ficam fora. A Crocs ficou de fora: era uma disputa aduaneira, não de imposto sobre consumo.</footer>
+</main>
+<script type="module" src="js/produtos.js"></script>
+</body>
+</html>
