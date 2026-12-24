@@ -1,12 +1,8 @@
 import { validar, consultar, oportunidades } from "./cnpj.js";
+import { el, painel } from "./dom.js";
+import { mostrarSimulador } from "./simulador.js";
 
 const $ = (s) => document.querySelector(s);
-const el = (tag, props = {}, ...filhos) => {
-  const n = Object.assign(document.createElement(tag), props);
-  n.append(...filhos);
-  return n;
-};
-const painel = (titulo, ...filhos) => el("section", { className: "vidro" }, el("h2", { textContent: titulo }), ...filhos);
 const ler = (caminho) => fetch(`dados/${caminho}`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
 const numero = (v) => v.toLocaleString("pt-BR");
 const porcento = (v) => `${Math.round(v * 100)}%`;
@@ -34,6 +30,7 @@ $("#busca").addEventListener("submit", async (ev) => {
   const botao = ev.target.querySelector("button");
   const estado = $("#estado");
   $("#resultado").replaceChildren();
+  $("#simulador").replaceChildren();
   if (!validar($("#cnpj").value)) return (estado.textContent = "CNPJ inválido. Confira os 14 caracteres.");
   botao.disabled = true;
   estado.textContent = "Consultando...";
@@ -48,8 +45,10 @@ $("#busca").addEventListener("submit", async (ev) => {
       painel("Empresas com a mesma atividade principal", await pares(e)),
       painel("Atividades", lista(e.atividades.map((a) => `${a.codigo}: ${a.descricao}`))));
     estado.textContent = "";
+    mostrarSimulador($("#simulador"), e);
   } catch (erro) {
-    estado.textContent = erro.message;
+    estado.textContent = `${erro.message} Você pode preencher os números abaixo mesmo assim.`;
+    mostrarSimulador($("#simulador"));
   } finally {
     botao.disabled = false;
   }

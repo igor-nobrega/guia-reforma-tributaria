@@ -23,3 +23,9 @@ dl { display:grid; grid-template-columns:repeat(auto-fit,minmax(11rem,1fr)); gap
 dt { font-size:.85rem; opacity:.75; } dd { margin:0; font-weight:600; }
 .tabela { overflow-x:auto; } table { width:100%; border-collapse:collapse; } th,td { text-align:left; padding:.5rem; border-bottom:1px solid var(--borda); }
 footer,small { font-size:.85rem; opacity:.8; }
+.campos { display:grid; grid-template-columns:repeat(auto-fit,minmax(15rem,1fr)); gap:.75rem; align-items:end; }
+.campos label { display:grid; gap:.25rem; font-size:.9rem; }
+.campos input, select { width:100%; font:inherit; border-radius:.75rem; padding:.6rem; border:1px solid var(--petroleo); background:transparent; color:inherit; }
+option { color:#10262b; }
+td { white-space:pre-line; font-size:.9rem; }
+td.melhor { background:rgb(242 177 52 / .3); font-weight:600; }
