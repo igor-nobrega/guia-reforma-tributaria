@@ -1,11 +1,13 @@
 import { el, painel } from "./dom.js";
-import { simular, PERCENTUAIS } from "./entrada.js";
+import { simular, montar, PERCENTUAIS } from "./entrada.js";
+import { grafico } from "./grafico.js";
+import { compararMei } from "./mei_comparar.js";
 import { REGIMES } from "./motor/comparador.js";
 
 const NOMES = { simples: "Simples", hibrido: "Simples híbrido", presumido: "Presumido", real: "Lucro Real" };
 const reais = (c) => (c / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
 const ARQUIVOS = { simples2026: "simples_2026", simples2027: "simples_2027", consumo: "consumo", reducoes: "reducoes",
-  irpj: "irpj_csll", folha: "folha", socios: "socios" };
+  irpj: "irpj_csll", folha: "folha", socios: "socios", mei: "mei" };
 let regras;
 async function carregarRegras() {
   const pares = await Promise.all(Object.entries(ARQUIVOS).map(async ([k, f]) => {
@@ -53,14 +55,27 @@ export function mostrarSimulador(alvo, empresa) {
     try {
       regras ??= await carregarRegras();
       const { repasse, ...campos } = Object.fromEntries(new FormData(form));
-      saida.replaceChildren(...resultado(simular(campos, repasse, regras)));
+      const blocos = resultado(simular(campos, repasse, regras));
+      const dados = montar(campos);
+      // só faz sentido comparar com MEI perto do limite dele
+      if (dados.regimeAtual === "simples" && dados.receita <= 14000000) blocos.splice(1, 0, painelMei(compararMei(dados, regras)));
+      saida.replaceChildren(...blocos, el("button", { type: "button", className: "imprimir", textContent: "Salvar em PDF", onclick: () => window.print() }));
       saida.scrollIntoView({ behavior: "smooth" });
     } catch (erro) {
       saida.replaceChildren(el("p", { role: "alert", textContent: erro.message }));
     }
   });
-  const nota = empresa?.mei ? [el("p", { textContent: "A comparação entre MEI e microempresa ainda não está nesta tela. Os cálculos abaixo tratam a empresa como não MEI." })] : [];
+  const nota = empresa?.mei ? [el("p", { textContent: "A comparação com o MEI aparece nos resultados. A tabela de regimes trata a empresa como microempresa." })] : [];
   alvo.replaceChildren(painel("Seus números", ...nota, form), saida);
+}
+
+function painelMei(anos) {
+  const linha = (tag, v) => el("tr", {}, ...v.map((t) => el(tag, { textContent: t })));
+  const situacoes = { desenquadra_em_janeiro_seguinte: "passa do limite: sai em janeiro seguinte", desenquadra_retroativo: "acima do limite" };
+  return painel("MEI ou microempresa?", el("div", { className: "tabela" }, el("table", {},
+    linha("th", ["Ano", "Como MEI", "Como microempresa"]),
+    ...anos.map((a) => linha("td", [String(a.ano), a.mei === null ? a.motivo : `${reais(a.mei)}${situacoes[a.situacao] ? `\n${situacoes[a.situacao]}` : ""}`, reais(a.me)])))),
+    el("p", { textContent: "Valores por ano. A microempresa inclui o INSS de um salário mínimo de pró-labore, sem honorários contábeis. A lista de ocupações permitidas ao MEI não é verificada, e o MEI transfere pouco crédito a clientes empresa." }));
 }
 
 function resultado({ base, motivo, anos, socio }) {
@@ -76,6 +91,9 @@ function resultado({ base, motivo, anos, socio }) {
   const final = anos.at(-1);
   const blocos = [
     painel("Hoje (2026)", el("p", { textContent: `Tributos de ${reais(base.impostos)} por ano. Sobram ${reais(base.resultado)}.` })),
+    painel("Evolução dos tributos", grafico(["2026", ...anos.map((a) => String(a.ano))],
+      REGIMES.map((n) => ({ nome: NOMES[n], valores: [n === "hibrido" ? null : base.impostos, ...anos.map((a) => (a.regimes[n].disponivel ? a.regimes[n].impostos : null))] }))),
+      el("small", { textContent: "O ponto de 2026 é o que a empresa paga hoje, igual para todas as linhas." })),
     painel("De 2027 a 2033", el("p", { textContent: final.melhor ? `Em 2033, a melhor opção nestes números é ${NOMES[final.melhor]} (marcada em cada ano na tabela).` : "" }),
       el("div", { className: "tabela" }, tabela)),
   ];

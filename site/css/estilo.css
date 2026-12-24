@@ -29,3 +29,9 @@ footer,small { font-size:.85rem; opacity:.8; }
 option { color:#10262b; }
 td { white-space:pre-line; font-size:.9rem; }
 td.melhor { background:rgb(242 177 52 / .3); font-weight:600; }
+@media print {
+  body { background:#fff; color:#000; }
+  #busca, .campos, .imprimir, .regua { display:none; }
+  .vidro { box-shadow:none; border-color:#ccc; backdrop-filter:none; break-inside:avoid; }
+  td, th { font-size:.7rem; padding:.2rem; }
+}
