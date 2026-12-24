@@ -2,7 +2,7 @@
 
 Simulador para empresários e contadores compararem regimes tributários de 2026 a 2033.
 
-**Status:** Fase 3 em andamento. Motor tributário pronto no essencial; pipeline de dados do CNPJ em construção.
+**Status:** Fase 4. Motor tributário pronto no essencial; perfis de empresas gerados a partir do cadastro do CNPJ ([ficha do modelo](docs/FICHA_DO_MODELO.md)).
 
 **Escopo:** comércio, serviços, indústria e MEI.
 
@@ -23,6 +23,7 @@ uv sync
 uv run python -m unittest discover -s tests
 uv run python -m pipeline.ingestao
 uv run python -m pipeline.perfil
+uv run python -m pipeline.modelo
 ```
 
 > Ferramenta de simulação e estudo. Não substitui a análise de um contador ou advogado.
