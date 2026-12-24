@@ -1,5 +1,5 @@
 import { el, painel } from "./dom.js";
-import { simular } from "./entrada.js";
+import { simular, PERCENTUAIS } from "./entrada.js";
 import { REGIMES } from "./motor/comparador.js";
 
 const NOMES = { simples: "Simples", hibrido: "Simples híbrido", presumido: "Presumido", real: "Lucro Real" };
@@ -17,7 +17,11 @@ async function carregarRegras() {
 }
 
 const campo = (rotulo, controle) => el("label", {}, rotulo, controle);
-const texto = (name, rotulo, dica = "0") => campo(rotulo, el("input", { name, placeholder: dica, inputMode: "decimal" }));
+const texto = (name, rotulo, dica = "0") => {
+  const entrada = el("input", { name, placeholder: dica, inputMode: "decimal" });
+  entrada.dataset.mascara = PERCENTUAIS.includes(name) ? "percentual" : "dinheiro";
+  return campo(rotulo, entrada);
+};
 const escolha = (name, rotulo, opcoes, valor) => {
   const s = el("select", { name }, ...Object.entries(opcoes).map(([value, t]) => el("option", { value, textContent: t })));
   if (valor) s.value = valor;

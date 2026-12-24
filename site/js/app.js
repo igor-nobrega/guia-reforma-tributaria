@@ -1,8 +1,10 @@
 import { validar, consultar, oportunidades } from "./cnpj.js";
 import { el, painel } from "./dom.js";
+import { ativarMascaras } from "./mascara.js";
 import { mostrarSimulador } from "./simulador.js";
 
 const $ = (s) => document.querySelector(s);
+ativarMascaras(document);
 const ler = (caminho) => fetch(`dados/${caminho}`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
 const numero = (v) => v.toLocaleString("pt-BR");
 const porcento = (v) => `${Math.round(v * 100)}%`;
