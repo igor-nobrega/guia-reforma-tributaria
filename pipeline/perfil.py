@@ -45,6 +45,15 @@ def montar(con, tratado: Path, de_para: list[tuple[str, str]], saida: Path) -> d
         COPY (
           WITH filiais AS (
             SELECT cnpj_basico, count(*) AS n_estabelecimentos FROM {ler('estabelecimentos')} GROUP BY 1
+          ),
+          empresas_unicas AS (
+            SELECT * FROM {ler('empresas')} SEMI JOIN filiais USING (cnpj_basico)
+            QUALIFY row_number() OVER (PARTITION BY cnpj_basico
+              ORDER BY capital_social DESC NULLS LAST, natureza_juridica, porte) = 1
+          ),
+          simples_unico AS (
+            SELECT * FROM {ler('simples')} SEMI JOIN filiais USING (cnpj_basico)
+            QUALIFY row_number() OVER (PARTITION BY cnpj_basico ORDER BY mei DESC, simples DESC) = 1
           )
           SELECT e.cnpj_basico, e.cnpj_ordem, e.matriz, e.data_inicio, e.cnae_principal, e.n_secundarios,
                  e.uf, lpad(e.municipio, 4, '0') AS municipio_tom, d.ibge AS municipio_ibge,
@@ -52,8 +61,8 @@ def montar(con, tratado: Path, de_para: list[tuple[str, str]], saida: Path) -> d
                  coalesce(s.simples, false) AS simples, coalesce(s.mei, false) AS mei
           FROM {ler('estabelecimentos')} e
           JOIN filiais f USING (cnpj_basico)
-          LEFT JOIN {ler('empresas')} m USING (cnpj_basico)
-          LEFT JOIN {ler('simples')} s USING (cnpj_basico)
+          LEFT JOIN empresas_unicas m USING (cnpj_basico)
+          LEFT JOIN simples_unico s USING (cnpj_basico)
           LEFT JOIN de_para d ON d.tom = lpad(e.municipio, 4, '0')
         ) TO {sql_texto(base.as_posix())} (FORMAT parquet, COMPRESSION zstd)
     """)
@@ -83,9 +92,16 @@ def montar(con, tratado: Path, de_para: list[tuple[str, str]], saida: Path) -> d
         "grupos_setor_municipio": um(
             f"SELECT count(*) FROM read_parquet({sql_texto((saida / 'setor_municipio.parquet').as_posix())})"),
     }
+    for grupo in ("empresas", "simples"):
+        resumo[f"cnpj_repetido_{grupo}"] = um(
+            f"SELECT count(*) - count(DISTINCT cnpj_basico) FROM {ler(grupo)}")
     problemas = []
+    for grupo in ("empresas", "simples"):
+        # poucas repetições vêm da própria Receita; muitas indicam arquivo carregado em dobro
+        if resumo[f"cnpj_repetido_{grupo}"] > max(1, 0.0001 * total):
+            problemas.append(f"muitos CNPJ repetidos em {grupo}")
     if total != resumo["esperado_pela_ingestao"]:
-        problemas.append("a junção mudou a quantidade de linhas (há CNPJ duplicado em Empresas ou Simples)")
+        problemas.append("a junção mudou a quantidade de linhas")
     for chave in ("sem_empresa", "sem_municipio_ibge"):
         if total and resumo[chave] > 0.01 * total:
             problemas.append(f"{chave} acima de 1%")

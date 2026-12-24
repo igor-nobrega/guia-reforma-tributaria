@@ -95,6 +95,17 @@ class Pipeline(unittest.TestCase):
         qualidade = json.loads((agregado / "qualidade.json").read_text(encoding="utf-8"))
         self.assertEqual(qualidade["problemas"], [])
 
+    def test_cnpj_repetido_nao_duplica_estabelecimento(self):
+        origem = self.dados / "cnpj" / MES
+        with zipfile.ZipFile(origem / "Empresas1.zip", "w") as z:
+            z.writestr("x.CSV", linha("00000001", "REPETIDA", "2062", "49", "5,00", "01", "").encode("latin-1"))
+        self.rodar(ingestao)
+        codigo, texto = self.rodar(perfil)
+        self.assertEqual(codigo, 0, texto)
+        q = json.loads((self.dados / "agregado" / MES / "qualidade.json").read_text(encoding="utf-8"))
+        self.assertEqual(q["estabelecimentos_ativos"], q["esperado_pela_ingestao"])
+        self.assertEqual((q["cnpj_repetido_empresas"], q["cnpj_repetido_simples"]), (1, 0))
+
     def test_aspas_soltas_e_ponto_e_virgula_nao_engolem_linhas(self):
         nomes = ['"COMEÇA COM ASPAS', 'TERMINA COM ASPAS"', 'LOJA "X" CENTRO', "A;B", "BARRA\\", ""]
         texto = "".join(linha(f"{i:08d}", nome, "2062", "49", "1,00", "01", "") for i, nome in enumerate(nomes))
