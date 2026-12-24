@@ -1,5 +1,6 @@
 import { validar, consultar, oportunidades } from "./cnpj.js";
 import { el, painel } from "./dom.js";
+import { orientar, grupoDaEmpresa } from "./perfil.js";
 import { ativarMascaras } from "./mascara.js";
 import { mostrarSimulador } from "./simulador.js";
 
@@ -27,6 +28,32 @@ async function pares(e) {
       linha("td", [local, numero(n), porcento(mei), porcento(simples), `${numero(idade)} anos`]))));
 }
 
+const reais = (v) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
+
+async function enquadramento(e) {
+  const r = await fetch("regras/cnae_orientacao.json").then((x) => x.json());
+  const linha = (tag, v) => el("tr", {}, ...v.map((t) => el(tag, { textContent: t })));
+  return painel("Enquadramento provável por atividade",
+    el("div", { className: "tabela" }, el("table", {}, linha("th", ["CNAE", "Anexo do Simples", "Presunção IRPJ/CSLL", "Possível redução CBS/IBS"]),
+      ...e.atividades.map((a) => {
+        const o = orientar(a.codigo, r.regras[0].prefixos);
+        return linha("td", [`${a.codigo}\n${a.descricao ?? ""}`, o.anexo, o.presuncao, o.reducao]);
+      }))),
+    el("p", { textContent: "Indicação inicial pelo código. O que vale é a atividade exercida: confirme com o contador." }));
+}
+
+async function grupo(e) {
+  if (e.mei) return [];
+  const divisao = e.atividades[0].codigo.slice(0, 2);
+  const [modelos, municipios] = await Promise.all([ler("modelos.json"), ler("lista_municipios.json")]);
+  const g = modelos && grupoDaEmpresa(e, modelos.divisoes[divisao], municipios?.[e.ibge]?.[2] ?? 0, new Date().getFullYear());
+  if (!g) return [];
+  return [painel("Onde a empresa se encaixa no setor",
+    el("p", { textContent: `Grupo com ${porcento(g.parte)} das empresas da amostra desta divisão: idade mediana de ${numero(g.idade_mediana)} anos, capital mediano de ${reais(g.capital_mediano)}, ${porcento(g.parte_simples)} no Simples.` }),
+    el("p", { textContent: `Esta empresa: capital de ${reais(e.capital ?? 0)}, aberta em ${e.inicio?.slice(0, 4) ?? "data não informada"}, ${e.simples ? "optante" : "não optante"} do Simples.` }),
+    el("small", { textContent: g.metodo === "kmeans" ? "Grupo definido por K-Means." : "Neste setor vale a regra de porte e idade: o K-Means não a superou." }))];
+}
+
 $("#busca").addEventListener("submit", async (ev) => {
   ev.preventDefault();
   const botao = ev.target.querySelector("button");
@@ -44,6 +71,8 @@ $("#busca").addEventListener("submit", async (ev) => {
       painel(e.nome, el("dl", {}, dado("Situação", e.situacao), dado("Local", `${e.cidade}, ${e.uf}`),
         dado("Regime no cadastro", e.mei ? "MEI" : e.simples ? "Simples Nacional" : "Fora do Simples"))),
       painel("O que vale investigar", lista(oportunidades(e))),
+      await enquadramento(e),
+      ...(await grupo(e)),
       painel("Empresas com a mesma atividade principal", await pares(e)),
       painel("Atividades", lista(e.atividades.map((a) => `${a.codigo}: ${a.descricao}`))));
     estado.textContent = "";

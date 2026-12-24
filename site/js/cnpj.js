@@ -17,7 +17,7 @@ const cnae = (codigo) => String(codigo).padStart(7, "0");
 
 export function normalizar(d) {
   return {
-    nome: d.razao_social, situacao: d.descricao_situacao_cadastral, uf: d.uf, cidade: d.municipio,
+    nome: d.razao_social, inicio: d.data_inicio_atividade, capital: d.capital_social, porte: d.codigo_porte, natureza: String(d.codigo_natureza_juridica ?? ""), situacao: d.descricao_situacao_cadastral, uf: d.uf, cidade: d.municipio,
     ibge: String(d.codigo_municipio_ibge ?? ""), mei: d.opcao_pelo_mei === true, simples: d.opcao_pelo_simples === true,
     atividades: [{ codigo: cnae(d.cnae_fiscal), descricao: d.cnae_fiscal_descricao },
       ...(d.cnaes_secundarios ?? []).filter((s) => Number(s.codigo) > 0)
