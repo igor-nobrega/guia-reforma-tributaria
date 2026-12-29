@@ -1,5 +1,5 @@
 {
-  "conferido_em": "2026-12-22",
+  "conferido_em": "2026-12-29",
   "unidade": "centavos",
   "regras": [
     {
@@ -74,7 +74,7 @@
       "icms": 100,
       "iss": 500,
       "cbs_ibs": 0,
-      "nota": "Salário mínimo aguarda decreto. CBS/IBS zerados por inferência do adiamento; falta ato do CGSN.",
+      "nota": "Salário mínimo do Decreto 13.219/2026. CBS/IBS zerados por inferência do adiamento; falta ato do CGSN.",
       "fontes": [
         "https://blog.esimplesauditoria.com.br/das-mei-2027/",
         "https://exame.com/brasil/salario-minimo-de-2027-quando-sai-o-valor-oficial-e-quais-beneficios-serao-reajustados/"
