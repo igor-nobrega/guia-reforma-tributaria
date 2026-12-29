@@ -3,30 +3,48 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Classificação de produto | Guia da Reforma Tributária</title>
+<title>Engenharia de produto | Guia da Reforma Tributária</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Public+Sans:wght@400;600&display=swap">
-<link rel="stylesheet" href="css/estilo.css">
+<link rel="stylesheet" href="css/estilo.css?v=7">
 </head>
 <body>
 <main>
-  <p><a href="index.html">Voltar ao início</a></p>
-  <h1>E se o produto fosse outro?</h1>
-  <p>Compare os tributos de duas classificações. Mudar o nome não basta: a composição e o processo precisam mudar de fato.</p>
-  <section class="vidro">
-    <form id="produto" class="campos">
-      <label>Caso de exemplo<select name="caso"></select></label>
-      <label>Produto hoje<select name="de"></select></label>
-      <label>Alternativa<select name="para"></select></label>
-      <label>Venda anual, sem impostos (R$)<input name="receita" data-mascara="dinheiro" inputmode="decimal" value="1.000.000" required></label>
-      <label>IPI de 2026 do atual (TIPI, %)<input name="ipiDe" data-mascara="percentual" inputmode="decimal" placeholder="0"></label>
-      <label>IPI de 2026 da alternativa (%)<input name="ipiPara" data-mascara="percentual" inputmode="decimal" placeholder="0"></label>
-      <label>Custo único da mudança (R$)<input name="custo" data-mascara="dinheiro" inputmode="decimal" placeholder="0"></label>
-      <button>Comparar</button>
-    </form>
-  </section>
+  <p><a class="destaque" href="index.html">← Voltar ao início</a></p>
+  <h1>Pequenas mudanças, grandes impactos fiscais</h1>
+  <p>Quatro casos em que o detalhe do produto mudou o imposto.</p>
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute"><filter id="blur0"><feGaussianBlur stdDeviation="0 0"/></filter><filter id="blur1"><feGaussianBlur stdDeviation="5 0"/></filter><filter id="blur2"><feGaussianBlur stdDeviation="12 0"/></filter><filter id="blur3"><feGaussianBlur stdDeviation="20 0"/></filter><filter id="blur4"><feGaussianBlur stdDeviation="35 1"/></filter><filter id="blur5"><feGaussianBlur stdDeviation="50 1"/></filter></svg>
+  <div class="carrossel" tabindex="0" role="region" aria-label="Casos clássicos">
+    <div class="palco">
+      <article class="slide ativo" data-nome="Bombom" aria-roledescription="slide">
+        <div class="foto bombom"><img src="img/bombom.jpg" alt="Caixa de bombons sortidos"></div>
+        <div class="legenda"><p class="selo">IPI de 5% e depois 3,25% → zero</p><h2>Bombom ou wafer?</h2><p>O Sonho de Valsa passou a ser classificado como wafer.</p><p><strong>Com a reforma:</strong> O IPI zera para a maioria dos produtos em 2027, e a vantagem tende a desaparecer.</p></div>
+      </article>
+      <article class="slide" data-nome="Crocs" aria-roledescription="slide">
+        <div class="foto crocs"><img src="img/crocs.jpg" alt="Par de calçados Crocs"></div>
+        <div class="legenda"><p class="selo">Disputa de importação</p><h2>Sandália ou sapato impermeável?</h2><p>A Crocs teve produtos retidos no porto de Santos porque o fisco viu calçados impermeáveis, de outra classificação.</p><p><strong>Com a reforma:</strong> As novas regras de consumo não resolvem disputas aduaneiras.</p></div>
+      </article>
+      <article class="slide" data-nome="Perfume" aria-roledescription="slide">
+        <div class="foto perfume"><img src="img/perfume.jpg" alt="Frasco de água de colônia"></div>
+        <div class="legenda"><p class="selo">IPI de 27,3% → 7,8%</p><h2>Perfume ou água de colônia?</h2><p>Segundo publicações do setor, perfumes vendidos como água de colônia pagavam bem menos IPI.</p><p><strong>Com a reforma:</strong> Confira o IPI e as novas listas antes de repetir a estratégia.</p></div>
+      </article>
+      <article class="slide" data-nome="Sorvete" aria-roledescription="slide">
+        <div class="foto sorvete"><img src="img/sorvete.jpg" alt="Casquinha de sorvete"></div>
+        <div class="legenda"><p class="selo">PIS/Cofins zero</p><h2>Sorvete ou sobremesa láctea?</h2><p>O McDonald’s passou a tratar a casquinha como bebida láctea. A tese gerou autuações discutidas no CARF.</p><p><strong>Com a reforma:</strong> PIS e Cofins acabam. Passam a valer as listas de redução da LC 214.</p></div>
+      </article>
+    </div>
+    <button type="button" class="seta anterior" aria-label="Caso anterior"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5 8 12l7 7"/></svg></button>
+    <button type="button" class="seta proximo" aria-label="Próximo caso"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
+    <div class="marcas"></div>
+  </div>
+
+  <h2>E na sua empresa?</h2>
+  <form class="vidro" id="busca">
+    <label for="cnpj">CNPJ</label>
+    <div class="linha"><input id="cnpj" data-mascara="cnpj" maxlength="18" placeholder="00.000.000/0000-00" required><button>Analisar</button></div>
+  </form>
   <div id="saida" aria-live="polite"></div>
-  <footer>Vale para empresas do regime regular (ou híbrido). No Simples padrão, o DAS não muda por NCM. ICMS, PIS/Cofins, créditos e perda de vendas ficam fora. A Crocs ficou de fora: era uma disputa aduaneira, não de imposto sobre consumo.</footer>
+  <footer>Imagens ilustrativas; as marcas pertencem aos seus titulares. A análise usa só o CNAE do cadastro, não a lista de produtos da empresa. Mudar o nome não basta: composição e processo precisam mudar de fato.</footer>
 </main>
-<script type="module" src="js/produtos.js"></script>
+<script type="module" src="js/produtos.js?v=6"></script>
 </body>
 </html>

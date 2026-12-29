@@ -1,40 +1,56 @@
-import { el, painel, rotularTabelas } from "./dom.js";
+import "./acessibilidade.js";
+import { el, painel } from "./dom.js";
+import { iniciarCarrossel } from "./carrossel.js";
 import { ativarMascaras } from "./mascara.js";
-import { centavos, percentual } from "./entrada.js";
+import { centavos } from "./entrada.js";
+import { validar, consultar, limpar } from "./cnpj.js";
+import { engenhariaPara } from "./engenharia.js";
 import { compararProduto } from "./motor/produto.js";
 
-const CASOS = { "Refrigerante → bebida láctea": ["refrigerante", "bebida_lactea"], "Sorvete → iogurte": ["sorvete", "iogurte"], "Bombom → wafer": ["bombom", "wafer"] };
+const $ = (s) => document.querySelector(s);
 const reais = (c) => (c / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
-const form = document.querySelector("#produto");
-const saida = document.querySelector("#saida");
 ativarMascaras(document);
-rotularTabelas(document.body);
+iniciarCarrossel($(".carrossel"));
 
-const [consumo, produtos] = await Promise.all(["consumo", "produtos"].map((n) => fetch(`regras/${n}.json`).then((r) => r.json())));
-const opcao = (value, textContent) => el("option", { value, textContent });
-form.caso.append(...Object.keys(CASOS).map((n) => opcao(n, n)));
-for (const s of [form.de, form.para])
-  s.append(...Object.entries(produtos.regras[0].itens).map(([k, i]) => opcao(k, `${i.nome} (${i.ncm})`)));
-const aplicarCaso = () => ([form.de.value, form.para.value] = CASOS[form.caso.value]);
-form.caso.addEventListener("change", aplicarCaso);
-aplicarCaso();
+let regras;
+function calculadora(o) {
+  const entrada = el("input", { inputMode: "decimal", placeholder: "Venda anual desse produto (R$)", ariaLabel: "Venda anual desse produto" });
+  entrada.dataset.mascara = "dinheiro";
+  const resposta = el("p", { role: "status" });
+  const botao = el("button", { type: "button", textContent: "Estimar economia" });
+  botao.onclick = async () => {
+    try {
+      regras ??= Object.fromEntries(await Promise.all(["consumo", "produtos"].map(async (n) => [n, await (await fetch(`regras/${n}.json`)).json()])));
+      const receita = centavos(entrada.value);
+      if (!receita) return (resposta.textContent = "Informe a venda anual.");
+      const anos = compararProduto({ receita, de: o.de, para: o.para }, regras);
+      resposta.textContent = `Economia estimada: ${reais(anos[2].economia)} em 2028 e ${reais(anos.at(-1).economia)} em 2033, para quem está no regime regular ou híbrido.`;
+    } catch (erro) { resposta.textContent = erro.message; }
+  };
+  return el("div", {}, el("div", { className: "linha" }, entrada, botao), resposta);
+}
 
-form.addEventListener("submit", (ev) => {
-  ev.preventDefault();
+async function analisar(valor) {
+  const saida = $("#saida");
+  if (!validar(valor)) return saida.replaceChildren(el("p", { textContent: "CNPJ inválido." }));
+  saida.replaceChildren(el("p", { textContent: "Analisando..." }));
   try {
-    const anos = compararProduto({ receita: centavos(form.receita.value), de: form.de.value, para: form.para.value,
-      ipiDe: percentual(form.ipiDe.value), ipiPara: percentual(form.ipiPara.value) }, { consumo, produtos });
-    const custo = centavos(form.custo.value);
-    const total = anos.filter((a) => a.ano >= 2027).reduce((s, a) => s + a.economia, 0);
-    const em2028 = anos[2].economia;
-    const retorno = !custo ? "" : em2028 > 0 ? ` O custo se paga em ${(custo / em2028).toFixed(1).replace(".", ",")} ano(s), pelo ganho de 2028.` : " O custo não se paga.";
-    const linha = (tag, v) => el("tr", {}, ...v.map((t) => el(tag, { textContent: t })));
-    saida.replaceChildren(painel(total > 0 ? `Economia de ${reais(total)} de 2027 a 2033` : "Não há economia de 2027 a 2033",
-      el("p", { textContent: `Alíquotas de 2029 em diante são premissa (cenário central).${retorno}` }),
-      el("div", { className: "tabela" }, el("table", {}, linha("th", ["Ano", "Hoje", "Alternativa", "Economia"]),
-        ...anos.map((a) => linha("td", [String(a.ano), reais(a.atual), reais(a.alternativa), reais(a.economia)])))),
-      el("small", { textContent: "Em 2026 a comparação considera só o IPI informado. Confirme NCM e composição com um especialista antes de investir; uma consulta formal à Receita reduz o risco." })));
+    const e = await consultar(valor);
+    const achados = engenhariaPara(e.atividades);
+    saida.replaceChildren(el("p", {}, el("strong", { textContent: e.nome })), ...(achados.length
+      ? achados.map((o) => painel(o.titulo, el("small", { textContent: `Pelo CNAE ${o.atividade.codigo}: ${o.atividade.descricao ?? ""}` }),
+          el("p", { textContent: o.texto }), calculadora(o)))
+      : [painel("Na sua empresa, não encontramos produtos em que a engenharia é possível",
+          el("p", { textContent: "Pelas atividades do cadastro, não há hipótese conhecida de mudança de produto. Reduções por atividade, que não exigem mudar o produto, aparecem na tela inicial." }))]));
   } catch (erro) {
-    saida.replaceChildren(el("p", { role: "alert", textContent: erro.message }));
+    saida.replaceChildren(el("p", { textContent: erro.message }));
   }
-});
+}
+
+$("#busca").addEventListener("submit", (ev) => { ev.preventDefault(); analisar($("#cnpj").value); });
+const inicial = limpar(new URLSearchParams(location.search).get("cnpj") ?? "");
+if (inicial) {
+  $("#cnpj").value = inicial;
+  $("#cnpj").dispatchEvent(new Event("input", { bubbles: true }));
+  analisar(inicial);
+}

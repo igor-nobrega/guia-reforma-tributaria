@@ -1,4 +1,5 @@
-import { validar, consultar, oportunidades } from "./cnpj.js";
+import "./acessibilidade.js";
+import { validar, consultar, oportunidades, limpar } from "./cnpj.js";
 import { el, painel, rotularTabelas } from "./dom.js";
 import { orientar, grupoDaEmpresa } from "./perfil.js";
 import { ativarMascaras } from "./mascara.js";
@@ -78,6 +79,7 @@ $("#busca").addEventListener("submit", async (ev) => {
       painel("Atividades", lista(e.atividades.map((a) => `${a.codigo}: ${a.descricao}`))));
     estado.textContent = "";
     mostrarSimulador($("#simulador"), e);
+    $("#link-produtos").href = `produtos.html?cnpj=${limpar($("#cnpj").value)}`;
   } catch (erro) {
     estado.textContent = `${erro.message} Você pode preencher os números abaixo mesmo assim.`;
     mostrarSimulador($("#simulador"));
